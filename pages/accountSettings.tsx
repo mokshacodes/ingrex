@@ -269,7 +269,7 @@ const AccountSettings: React.FC<AccountSettingsProps> = ({ }) => {
             position: 'relative',
             display: 'inline-block'
           }}>
-            Ingrediate
+            ingrex
             <div style={{
               content: '""',
               position: 'absolute',

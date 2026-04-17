@@ -1,33 +1,39 @@
 // pages/api/fetch-data.ts
 import type { NextApiRequest, NextApiResponse } from 'next'
 
+async function readJsonOrThrow(response: Response) {
+    if (response.ok) {
+        const text = await response.text();
+        if (!text) {
+            throw new Error(`Upstream returned empty body (${response.status})`);
+        }
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            throw new Error(`Expected JSON but got: ${text.slice(0, 200)}`);
+        }
+    }
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Request failed (${response.status}). ${errText.slice(0, 300)}`);
+}
+
 export async function getRecipesHandler(ingredients: string) {
-    return fetch(`http://localhost:5000/recipes?ingredients=${ingredients}`)
-                .then((response) => response.json())
-                .then((data) => {
-                    return data
-                });
+    const res = await fetch(`/api/flask/recipes?ingredients=${encodeURIComponent(ingredients)}`);
+    return readJsonOrThrow(res);
 }
 
 export async function getTranslationHandler(htmlText: string, targetLang: string){
-    return fetch(`http://localhost:5000/translateText?text=${htmlText}&targetLanguage=${targetLang}`)
-                .then((response) => response.json())
-                .then((data) => {
-                    return data
-                }); 
+    const res = await fetch(`/api/flask/translateText?text=${encodeURIComponent(htmlText)}&targetLanguage=${encodeURIComponent(targetLang)}`);
+    return readJsonOrThrow(res);
 }
 
 export async function getFavorites(userId: string | undefined){
-    return fetch(`http://localhost:5000/getFavs?userId=${userId}`)
-                .then((response) => response.json())
-                .then((data) => {
-                    console.log(data)
-                    return data
-                }); 
+    const res = await fetch(`/api/flask/getFavs?userId=${encodeURIComponent(userId ?? '')}`);
+    return readJsonOrThrow(res);
 }
 
 export async function addFavorite(userId: string | undefined, recipeId: string){
-    return fetch('http://localhost:5000/addFav', {
+    return fetch('/api/flask/addFav', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -37,7 +43,7 @@ export async function addFavorite(userId: string | undefined, recipeId: string){
 }
 
 export async function removeFavorite(userId: string | undefined, recipeId: string){
-    return fetch('http://localhost:5000/removeFav', {
+    return fetch('/api/flask/removeFav', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -47,10 +53,6 @@ export async function removeFavorite(userId: string | undefined, recipeId: strin
 }
 
 export async function getRecipeById(recipeId: string | undefined){
-    return fetch(`http://localhost:5000/getRecipeById?recipeId=${recipeId}`)
-                .then((response) => response.json())
-                .then((data) => {
-                    return data
-                }); 
+    const res = await fetch(`/api/flask/getRecipeById?recipeId=${encodeURIComponent(recipeId ?? '')}`);
+    return readJsonOrThrow(res);
 }
-

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import logoImage from '../public/img/accountLogo.png';
 import Image from 'next/image';
-import 'tailwindcss/tailwind.css';
 import styles from '../styles/Blobs.module.css';
 import { addFavorite, getRecipesHandler, getTranslationHandler, removeFavorite, getRecipeById } from './api/fetch';
 
@@ -218,7 +217,7 @@ const GenerateRecipesPage: React.FC = () => {
     <div className="p-10 h-screen w-screen flex flex-col items-center">
       <div className="w-full flex justify-between items-center mb-4">
         <div>
-          <h1 className="text-6xl font-serif" style={{ color: '#1A1A1A' }}>Ingrediate</h1>
+          <h1 className="text-6xl font-serif" style={{ color: '#1A1A1A' }}>ingrex</h1>
           <p className="text-xl font-serif" style={{ color: '#1A1A1A', marginTop: '0.5rem' }}>
             Turning Nothing, Into Something.
           </p>

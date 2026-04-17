@@ -9,7 +9,7 @@ from google.cloud import translate_v2 as translate
 import base64
 from pymongo import MongoClient
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 app = Flask(__name__)
 CORS(app)
 client = MongoClient(os.getenv('CONNECTION_STRING'))

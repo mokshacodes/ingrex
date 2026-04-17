@@ -17,7 +17,7 @@ const HomePage : React.FC = () => {
     <div className={styles.homePage}>
       <div className={styles.titleTagLine}>
         <h1 className={styles.title}>
-          Ingrediate
+          ingrex
           <div className={styles.bottomLine}></div>
         </h1>
         
