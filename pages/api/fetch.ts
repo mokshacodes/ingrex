@@ -1,6 +1,3 @@
-// pages/api/fetch-data.ts
-import type { NextApiRequest, NextApiResponse } from 'next'
-
 async function readJsonOrThrow(response: Response) {
     if (response.ok) {
         const text = await response.text();
@@ -18,22 +15,22 @@ async function readJsonOrThrow(response: Response) {
 }
 
 export async function getRecipesHandler(ingredients: string) {
-    const res = await fetch(`/api/flask/recipes?ingredients=${encodeURIComponent(ingredients)}`);
+    const res = await fetch(`/api/recipes?ingredients=${encodeURIComponent(ingredients)}`);
     return readJsonOrThrow(res);
 }
 
 export async function getTranslationHandler(htmlText: string, targetLang: string){
-    const res = await fetch(`/api/flask/translateText?text=${encodeURIComponent(htmlText)}&targetLanguage=${encodeURIComponent(targetLang)}`);
+    const res = await fetch(`/api/translateText?text=${encodeURIComponent(htmlText)}&targetLanguage=${encodeURIComponent(targetLang)}`);
     return readJsonOrThrow(res);
 }
 
 export async function getFavorites(userId: string | undefined){
-    const res = await fetch(`/api/flask/getFavs?userId=${encodeURIComponent(userId ?? '')}`);
+    const res = await fetch(`/api/getFavs?userId=${encodeURIComponent(userId ?? '')}`);
     return readJsonOrThrow(res);
 }
 
 export async function addFavorite(userId: string | undefined, recipeId: string){
-    return fetch('/api/flask/addFav', {
+    return fetch('/api/addFav', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -43,7 +40,7 @@ export async function addFavorite(userId: string | undefined, recipeId: string){
 }
 
 export async function removeFavorite(userId: string | undefined, recipeId: string){
-    return fetch('/api/flask/removeFav', {
+    return fetch('/api/removeFav', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -53,6 +50,6 @@ export async function removeFavorite(userId: string | undefined, recipeId: strin
 }
 
 export async function getRecipeById(recipeId: string | undefined){
-    const res = await fetch(`/api/flask/getRecipeById?recipeId=${encodeURIComponent(recipeId ?? '')}`);
+    const res = await fetch(`/api/getRecipeById?recipeId=${encodeURIComponent(recipeId ?? '')}`);
     return readJsonOrThrow(res);
 }

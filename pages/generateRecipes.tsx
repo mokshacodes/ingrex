@@ -52,10 +52,17 @@ const GenerateRecipesPage: React.FC = () => {
   const [isLogoActive, setIsLogoActive] = useState(false);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [apiLoading, setApiLoading] = useState("Generate Again!");
+  const [ingredientError, setIngredientError] = useState<string>("");
 
   const {user, error, isLoading} = useUser();
 
   const handleSubmit = async () => {
+    if (ingredients.length === 0) {
+      setIngredientError("Please add at least one ingredient.");
+      return;
+    }
+
+    setIngredientError("");
     setClicked(true);
     setApiLoading("Loading...");
 
@@ -89,6 +96,7 @@ const GenerateRecipesPage: React.FC = () => {
       setIngredients([...ingredients, newIngredient.trim()]);
       setNewIngredient('');
       setShowRecipes(false);
+      setIngredientError("");
     }
   };
 
@@ -288,6 +296,9 @@ const GenerateRecipesPage: React.FC = () => {
             >
               Generate Recipes
             </button>
+            {ingredientError && (
+              <p className="mt-2 text-sm font-serif text-red-800">{ingredientError}</p>
+            )}
             <button
               onClick={handleFavorites}
               className={`py-3 rounded-lg text-lg font-serif transition-all hover:scale-110 hover:shadow-md`}
